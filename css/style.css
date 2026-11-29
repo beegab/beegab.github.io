@@ -206,6 +206,20 @@ body {
 .link-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .gallery.single { grid-template-columns: 1fr; }
 
+/* ---------- photography wall (project page) ---------- */
+.photo-wall { margin: 32px 0; }
+.photo-sort { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.photo-sort .label { margin: 0; }
+.sort-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.sort-btn[aria-pressed="true"] { border-color: var(--cream); background: rgba(232, 237, 196, 0.14); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.photo { display: block; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); background: rgba(16, 22, 16, 0.5); cursor: zoom-in; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease, opacity 0.35s ease; }
+.photo:hover img, .photo:focus-visible img { transform: scale(1.04); }
+.photo-year { grid-column: 1 / -1; font-family: var(--display); font-size: 18px; color: var(--cream); padding: 14px 0 2px; border-bottom: 1px solid var(--line); }
+.photo-year:first-child { padding-top: 0; }
+@media (max-width: 520px) { .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; } }
+
 /* ---------- playable demo panel (project page) ---------- */
 .demo-panel { margin: 36px 0; }
 .demo-link {

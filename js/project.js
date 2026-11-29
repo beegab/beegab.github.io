@@ -72,6 +72,7 @@
         dlg.showModal();
         (many ? next : close).focus();
       },
+      destroy() { dlg.remove(); },
     };
   }
 
@@ -153,6 +154,71 @@
       if (im.caption) f.append(el("figcaption", null, im.caption));
       gallery.append(f);
     });
+  } else if (p.photos && Array.isArray(window.PHOTOS)) {
+    // photography: opens as a shuffled mix, with buttons to sort by date
+    gallery.className = "photo-wall";
+    const monthName = (d) => {
+      if (!d) return "";
+      const [y, m] = d.split("-").map(Number);
+      return new Date(y, m - 1, 1).toLocaleString("en-US", { month: "long", year: "numeric" });
+    };
+    const all = window.PHOTOS.map((ph) => ({
+      src: `${p.photos}/large/${ph.file}`,
+      thumb: `${p.photos}/thumb/${ph.file}`,
+      date: ph.date,
+      caption: monthName(ph.date),
+      alt: `Photograph by Brianna Gabaldon${ph.date ? ", " + monthName(ph.date) : ""}`,
+    }));
+    const mixed = all.slice();
+    for (let k = mixed.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [mixed[k], mixed[j]] = [mixed[j], mixed[k]];
+    }
+    const orders = {
+      mixed: () => mixed,
+      // files are numbered in exact capture order, so they break same-day ties
+      oldest: () => all.slice().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || a.src.localeCompare(b.src)),
+      newest: () => all.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.src.localeCompare(a.src)),
+    };
+    const bar = el("div", "photo-sort");
+    bar.append(el("span", "label", `${all.length} photographs`));
+    const grid = el("div", "photo-grid");
+    let viewer = null;
+    const render = (mode) => {
+      const list = orders[mode]();
+      if (viewer) viewer.destroy();
+      viewer = makeCarousel(list);
+      grid.innerHTML = "";
+      let year = null;
+      list.forEach((im, k) => {
+        // in date order, a small year marker starts each year
+        const y = im.date ? im.date.slice(0, 4) : "Undated";
+        if (mode !== "mixed" && y !== year) { year = y; grid.append(el("div", "photo-year", y)); }
+        const a = document.createElement("a");
+        a.className = "photo";
+        a.href = im.src;
+        a.setAttribute("aria-label", `View photo ${k + 1} of ${list.length}${im.caption ? ", " + im.caption : ""}`);
+        const img = document.createElement("img");
+        img.src = im.thumb; img.alt = im.alt; img.loading = "lazy"; img.decoding = "async";
+        a.append(img);
+        a.addEventListener("click", (e) => { e.preventDefault(); viewer.open(k, a); });
+        grid.append(a);
+      });
+      bar.querySelectorAll(".sort-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    };
+    const group = el("div", "sort-group");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Sort photographs");
+    [["mixed", "Mixed"], ["oldest", "Oldest first"], ["newest", "Newest first"]].forEach(([m, label]) => {
+      const b = el("button", "btn sort-btn", label);
+      b.type = "button";
+      b.dataset.mode = m;
+      b.addEventListener("click", () => render(m));
+      group.append(b);
+    });
+    bar.append(group);
+    gallery.append(bar, grid);
+    render("mixed");
   } else if (p.demo && p.link) {
     // a playable piece: show the way in instead of empty sketch frames
     gallery.className = "demo-panel";

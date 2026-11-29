@@ -19,6 +19,8 @@
    links       – optional list of extra buttons: { label, href }
                  (e.g. PDFs in /files); they open in a new tab
    wip         – true for a placeholder: shows "Work in progress" only
+   photos      – folder of a photo set listed in js/photos.js: shows a
+                 sortable photo wall
    demo        – optional { title, text }: with a link, shows a big
                  "play the demo" panel instead of image frames
    page        – optional: send the flower somewhere else entirely
@@ -219,12 +221,12 @@ window.PROJECTS = [
     color: "coral",
   },
   {
-    id: "starlight-postcards",
-    title: "Starlight Postcards",
-    blurb: "Work in progress.",
+    id: "photography",
+    title: "Photography",
+    blurb: "Photographs I've taken. Shown as a mix, or sorted by date.",
     description: [],
-    tags: [],
-    wip: true, // no images or sketch frames yet
+    tags: ["photography"],
+    photos: "images/photography", // gallery from js/photos.js (made from my Photos album)
     flower: "lily",
     color: "mint",
   },
