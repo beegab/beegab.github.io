@@ -36,7 +36,7 @@ window.Worksite = (() => {
   };
 
   /* Draws the gate into `container`; calls onOpen() after the right password. */
-  function gate(container, title, onOpen) {
+  function gate(container, title, onOpen, about = {}) {
     const box = el("section", "worksite");
     box.setAttribute("aria-labelledby", "worksite-title");
     const tape = el("div", "worksite-tape");
@@ -45,8 +45,15 @@ window.Worksite = (() => {
     sign.append(
       el("p", "worksite-kicker", "🚧 Hard hats on"),
       Object.assign(el("h1", "worksite-title", "Work in progress"), { id: "worksite-title" }),
-      el("p", "worksite-text", title ? `${title} is still under construction. Enter the password to enter the worksite.` : "Enter the password to enter the worksite."),
     );
+    // a small teaser of the idea, so visitors know what's being built
+    if (about.teaser) {
+      const card = el("div", "worksite-about");
+      if (about.kind) card.append(el("p", "worksite-kind", about.kind));
+      card.append(el("p", "worksite-name", title || ""), el("p", "worksite-teaser", about.teaser));
+      sign.append(card);
+    }
+    sign.append(el("p", "worksite-text", title ? `${title} is still under construction. Enter the password to enter the worksite.` : "Enter the password to enter the worksite."));
     const form = el("form", "worksite-form");
     const input = el("input", "worksite-input");
     input.type = "password";

@@ -409,3 +409,18 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .worksite.shake { animation: none; } }
 
 .neighbors:empty { display: none; }
+.worksite-about { margin: 0 auto 18px; max-width: 42ch; padding: 14px 16px; border: 1px dashed rgba(255, 225, 77, 0.45); text-align: left; }
+.worksite-kind { margin: 0 0 6px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffe14d; }
+.worksite-name { margin: 0 0 4px; font-family: var(--display); font-size: 17px; color: var(--cream); }
+.worksite-teaser { margin: 0; font-size: 19px; line-height: 1.35; color: var(--cream); opacity: 0.9; }
+/* the gate inside the Dark Patterns demo window: keep its own sizes, and never clip the top */
+.dp-gate { align-content: safe center; padding-top: 18px; padding-bottom: 18px; }
+.dp-gate .worksite-sign { padding: 18px 20px 16px; }
+.dp-gate .worksite-kicker { font-size: 12px; margin: 0 0 6px; }
+.dp-gate .worksite-title { font-size: clamp(26px, 4vw, 36px); margin: 0 0 12px; }
+.dp-gate .worksite-about { margin: 0 auto 12px; }
+.dp-gate .worksite-kind { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; margin: 0 0 6px; max-width: none; }
+.dp-gate .worksite-name { font-size: 16px; margin: 0 0 4px; max-width: none; }
+.dp-gate .worksite-teaser { font-size: 19px; line-height: 1.2; margin: 0; max-width: none; }
+.dp-gate .worksite-text { font-size: 19px; line-height: 1.2; margin: 0 auto 12px; }
+.dp-gate .worksite-msg { font-size: 12px; margin: 10px 0 0; }

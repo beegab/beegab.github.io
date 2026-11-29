@@ -19,6 +19,8 @@
    links       – optional list of extra buttons: { label, href }
                  (e.g. PDFs in /files); they open in a new tab
    wip         – true for a placeholder: shows "Work in progress" only
+   kind        – optional label for what the project is, e.g. "Digital art exploration"
+   teaser      – optional one-line concept, shown even when the page is locked
    locked      – true to put the page behind the worksite password
                  (see js/worksite.js; a friendly gate, not real security)
    photos      – folder of a photo set listed in js/photos.js: shows a
@@ -121,6 +123,8 @@ window.PROJECTS = [
   {
     id: "opt-out",
     locked: true, // behind the worksite password
+    kind: "Digital art exploration · data installation",
+    teaser: "An installation that puts a real price tag on disappearing from data brokers, and asks who can afford their own privacy.",
     title: "Opt Out",
     blurb: "Real data broker profiles of real people, and the never-ending price of making them disappear.",
     description: [
@@ -151,6 +155,8 @@ window.PROJECTS = [
   {
     id: "opt-in",
     locked: true, // behind the worksite password
+    kind: "Digital art exploration · AR installation",
+    teaser: "An augmented reality installation about the trade between being seen and staying private: will people give up their data for visibility?",
     title: "Opt In",
     blurb: "An AR art installation that asks: will people trade their data to be seen?",
     description: [
@@ -173,6 +179,8 @@ window.PROJECTS = [
   {
     id: "dark-patterns",
     locked: true, // behind the worksite password
+    kind: "Digital art exploration · interactive web piece",
+    teaser: "A playable gallery of the design tricks apps use to steer you, where every level is a trap you try to escape.",
     title: "Dark Patterns",
     blurb: "An interactive gallery of the design tricks that steer you. Try to escape each one.",
     description: [

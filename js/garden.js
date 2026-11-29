@@ -508,16 +508,16 @@
     const fxIdx = BG.EFFECTS.indexOf(f.effect) + 1;
     state.textContent = fxChoice === "mixed"
       ? `|${idx.toString(2).padStart(4, "0")}⟩ · effect ${String(fxIdx).padStart(2, "0")}: ${f.effect}`
-      : `|${idx.toString(2).padStart(4, "0")}⟩ measured`;
+      : `|${idx.toString(2).padStart(4, "0")}⟩ ${f.p.kind ? "· " + f.p.kind : "measured"}`;
     const title = document.createElement("strong");
     title.textContent = f.p.title;
     const blurb = document.createElement("span");
-    blurb.textContent = f.p.locked ? "Work in progress. Password needed to enter the worksite." : f.p.blurb || "";
+    blurb.textContent = f.p.locked ? (f.p.teaser || "Work in progress. Password needed to enter the worksite.") : f.p.blurb || "";
     const hint = document.createElement("em");
     const site = isExternal(f.p) ? new URL(f.p.page).hostname.replace(/^www\./, "") : "";
     hint.textContent = lastPointer === "touch"
       ? (site ? `Tap again to visit ${site} ↗` : "Tap again to open →")
-      : (site ? `Visit ${site} ↗` : "View project →");
+      : (site ? `Visit ${site} ↗` : f.p.locked && f.p.teaser ? "🚧 Work in progress · password needed →" : "View project →");
     tip.append(state, title, blurb, hint);
     tip.style.setProperty("--accent", f.spec.tint);
     tip.hidden = false;

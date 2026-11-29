@@ -395,7 +395,10 @@
       chrome("worksite.exe", ["construction in progress…", "hard hats required."], "password needed");
       stage.innerHTML = "";
       const wrap = h("div", { class: "dp-card dp-gate" });
-      Worksite.gate(wrap, "Dark Patterns", () => intro());
+      Worksite.gate(wrap, "Dark Patterns", () => intro(), {
+        kind: "Digital art exploration · interactive web piece",
+        teaser: "A playable gallery of the design tricks apps use to steer you, where every level is a trap you try to escape.",
+      });
       stage.append(wrap);
       return;
     }

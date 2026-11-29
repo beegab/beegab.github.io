@@ -87,7 +87,7 @@
   // projects in progress sit behind the worksite password
   if (p.locked && window.Worksite && !Worksite.isOpen()) {
     document.title = `Work in progress · ${SITE.name || "Portfolio"}`;
-    Worksite.gate(root, p.title, () => location.reload());
+    Worksite.gate(root, p.title, () => location.reload(), { kind: p.kind, teaser: p.teaser });
     return;
   }
   document.title = `${p.title} · ${SITE.name || "Portfolio"}`;
@@ -128,7 +128,7 @@
 
   const head = el("div", "card-head");
   const titles = el("div", "titles");
-  titles.append(el("p", "label", `|${i.toString(2).padStart(4, "0")}⟩ · No. ${String(i + 1).padStart(2, "0")}`), el("h1", "title", p.title));
+  titles.append(el("p", "label", `|${i.toString(2).padStart(4, "0")}⟩ · No. ${String(i + 1).padStart(2, "0")}${p.kind ? " · " + p.kind : ""}`), el("h1", "title", p.title));
   if (p.blurb) titles.append(el("p", "blurb", p.blurb));
   const meta = el("div", "meta");
   if (p.status) meta.append(el("span", "chip status", p.status));
