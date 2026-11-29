@@ -204,6 +204,24 @@ window.PROJECTS = [
     ],
   },
   {
+    id: "face-value",
+    locked: true, // behind the worksite password
+    kind: "Digital art exploration · interactive light installation",
+    teaser: "A projected aura that blooms from your silhouette and glows with the mood a machine thinks you're in, learned from everyone who stood there before you.",
+    title: "Face Value",
+    blurb: "A projected aura that glows with the mood a machine thinks you're in.",
+    description: [
+      "Face Value started while I was recreating the feel of James Turrell's light work at home, with a projector and custom software. The more I played with it, the more the soft, glowing fields of color started to look like aura readings.",
+      "So the piece reads you. Step in front of the projector and a camera finds your outline. An aura blooms outward from your body and moves with you, and its color is the machine's read of your mood, taken from your face and your body language.",
+      "The twist is where that read comes from. The system isn't a fixed emotion detector: it learns from the people who use it. Every face that steps in shifts what it counts as happy or sad, so over the course of a show the aura stops reflecting any truth about you and starts reflecting the crowd's collective idea of what feelings look like.",
+      "That's the point. Machine guesses about emotion are unreliable and biased, and they're often presented as fact. Face Value takes the machine at its word on purpose, so you can see how much of the reading is guesswork borrowed from strangers. No faces are saved, only the colors they taught it.",
+    ],
+    tags: ["light", "projection", "AI", "emotion recognition", "installation"],
+    status: "idea",
+    flower: "star",
+    color: "lilac",
+  },
+  {
     id: "substack",
     title: "Substack",
     blurb: "My writing on where tech, society and ethics meet, with a focus on public interest technology.",
