@@ -370,3 +370,42 @@ body.no-scroll { overflow: hidden; }
   40% { transform: translateX(-2px); }
   60% { text-shadow: 2px 0 rgba(255, 122, 162, 0.5), -2px 0 rgba(122, 215, 255, 0.5); transform: none; }
 }
+
+/* ---------- the worksite password gate ---------- */
+.worksite { max-width: 560px; margin: 40px auto; }
+.worksite-tape {
+  height: 22px;
+  background: repeating-linear-gradient(-45deg, #ffe14d 0 18px, #111 18px 36px);
+  border: 2px solid #111;
+}
+.worksite-sign {
+  background: rgba(16, 22, 16, 0.85);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 28px clamp(18px, 4vw, 36px) 24px;
+  text-align: center;
+}
+.worksite-kicker { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffe14d; }
+.worksite-title { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.02em; color: var(--cream); }
+.worksite-text { margin: 0 auto 20px; max-width: 36ch; font-size: 20px; color: var(--muted); }
+.worksite-form { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.worksite-input {
+  font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em;
+  color: var(--cream); background: #0b120b;
+  border: 1px solid var(--line); padding: 11px 14px; width: min(240px, 100%);
+}
+.worksite-input:focus { outline: 1px solid #ffe14d; outline-offset: 2px; }
+.worksite-btn {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #111; background: #ffe14d; border: 2px solid #111; padding: 10px 16px; cursor: pointer;
+}
+.worksite-btn:hover { background: #fff07a; }
+.worksite-msg { min-height: 1.4em; margin: 14px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: #f0a090; }
+.worksite.open .worksite-msg { color: #d4ebc2; }
+.worksite.shake { animation: worksiteShake 0.4s; }
+@keyframes worksiteShake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.dp-gate { display: grid; align-content: center; }
+.dp-gate .worksite { margin: 0 auto; width: 100%; text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .worksite.shake { animation: none; } }
+
+.neighbors:empty { display: none; }

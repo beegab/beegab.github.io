@@ -390,6 +390,15 @@
 
   /* ---------- flow ---------- */
   const intro = () => {
+    if (window.Worksite && !Worksite.isOpen()) {
+      goalEl.textContent = "";
+      chrome("worksite.exe", ["construction in progress…", "hard hats required."], "password needed");
+      stage.innerHTML = "";
+      const wrap = h("div", { class: "dp-card dp-gate" });
+      Worksite.gate(wrap, "Dark Patterns", () => intro());
+      stage.append(wrap);
+      return;
+    }
     goalEl.textContent = "";
     hud.level.textContent = `0/${LEVELS.length}`;
     chrome("try_to_escape.exe", ["ready.", "insert coin to continue.", "just kidding. press start."], "5 levels · about 3 min");

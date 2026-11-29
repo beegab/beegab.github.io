@@ -512,7 +512,7 @@
     const title = document.createElement("strong");
     title.textContent = f.p.title;
     const blurb = document.createElement("span");
-    blurb.textContent = f.p.blurb || "";
+    blurb.textContent = f.p.locked ? "Work in progress. Password needed to enter the worksite." : f.p.blurb || "";
     const hint = document.createElement("em");
     const site = isExternal(f.p) ? new URL(f.p.page).hostname.replace(/^www\./, "") : "";
     hint.textContent = lastPointer === "touch"

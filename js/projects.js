@@ -19,6 +19,8 @@
    links       – optional list of extra buttons: { label, href }
                  (e.g. PDFs in /files); they open in a new tab
    wip         – true for a placeholder: shows "Work in progress" only
+   locked      – true to put the page behind the worksite password
+                 (see js/worksite.js; a friendly gate, not real security)
    photos      – folder of a photo set listed in js/photos.js: shows a
                  sortable photo wall
    demo        – optional { title, text }: with a link, shows a big
@@ -118,6 +120,7 @@ window.PROJECTS = [
   },
   {
     id: "opt-out",
+    locked: true, // behind the worksite password
     title: "Opt Out",
     blurb: "Real data broker profiles of real people, and the never-ending price of making them disappear.",
     description: [
@@ -147,6 +150,7 @@ window.PROJECTS = [
   },
   {
     id: "opt-in",
+    locked: true, // behind the worksite password
     title: "Opt In",
     blurb: "An AR art installation that asks: will people trade their data to be seen?",
     description: [
@@ -168,6 +172,7 @@ window.PROJECTS = [
   },
   {
     id: "dark-patterns",
+    locked: true, // behind the worksite password
     title: "Dark Patterns",
     blurb: "An interactive gallery of the design tricks that steer you. Try to escape each one.",
     description: [
@@ -202,6 +207,7 @@ window.PROJECTS = [
   },
   {
     id: "pixel-pond",
+    locked: true, // behind the worksite password
     title: "Pixel Pond",
     blurb: "Work in progress.",
     description: [],
@@ -212,6 +218,7 @@ window.PROJECTS = [
   },
   {
     id: "dream-seeds",
+    locked: true, // behind the worksite password
     title: "Dream Seeds",
     blurb: "Work in progress.",
     description: [],
@@ -232,6 +239,7 @@ window.PROJECTS = [
   },
   {
     id: "honey-archive",
+    locked: true, // behind the worksite password
     title: "Honey Archive",
     blurb: "Work in progress.",
     description: [],

@@ -83,6 +83,13 @@
   }
 
   const p = list[i];
+
+  // projects in progress sit behind the worksite password
+  if (p.locked && window.Worksite && !Worksite.isOpen()) {
+    document.title = `Work in progress · ${SITE.name || "Portfolio"}`;
+    Worksite.gate(root, p.title, () => location.reload());
+    return;
+  }
   document.title = `${p.title} · ${SITE.name || "Portfolio"}`;
 
   // hero flower, rendered in ones and zeros
