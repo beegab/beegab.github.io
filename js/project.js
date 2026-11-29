@@ -204,19 +204,20 @@
         a.addEventListener("click", (e) => { e.preventDefault(); viewer.open(k, a); });
         grid.append(a);
       });
-      bar.querySelectorAll(".sort-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
     };
-    const group = el("div", "sort-group");
-    group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Sort photographs");
+    // one compact dropdown for the order
+    const sortLabel = el("label", "sort-select");
+    sortLabel.append(el("span", null, "Sort"));
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Sort photographs");
     [["mixed", "Mixed"], ["oldest", "Oldest first"], ["newest", "Newest first"]].forEach(([m, label]) => {
-      const b = el("button", "btn sort-btn", label);
-      b.type = "button";
-      b.dataset.mode = m;
-      b.addEventListener("click", () => render(m));
-      group.append(b);
+      const o = document.createElement("option");
+      o.value = m; o.textContent = label;
+      select.append(o);
     });
-    bar.append(group);
+    select.addEventListener("change", () => render(select.value));
+    sortLabel.append(select);
+    bar.append(sortLabel);
     gallery.append(bar, grid);
     render("mixed");
   } else if (p.demo && p.link) {
