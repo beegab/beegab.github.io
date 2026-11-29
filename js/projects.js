@@ -229,8 +229,8 @@ window.PROJECTS = [
   },
   {
     id: "photography",
-    title: "Photography",
-    blurb: "Photographs I've taken. Shown as a mix, or in the order they were taken.",
+    title: "Photos",
+    blurb: "My favorite photos I have taken over the years.",
     description: [],
     tags: ["photography"],
     photos: "images/photography", // gallery from js/photos.js (made from my Photos album)
