@@ -155,19 +155,15 @@
       gallery.append(f);
     });
   } else if (p.photos && Array.isArray(window.PHOTOS)) {
-    // photography: opens as a shuffled mix, with buttons to sort by date
+    // photography: opens as a shuffled mix; sorting only changes the order.
+    // No dates are shown or published, files are simply numbered in the
+    // order they were taken.
     gallery.className = "photo-wall";
-    const monthName = (d) => {
-      if (!d) return "";
-      const [y, m] = d.split("-").map(Number);
-      return new Date(y, m - 1, 1).toLocaleString("en-US", { month: "long", year: "numeric" });
-    };
     const all = window.PHOTOS.map((ph) => ({
       src: `${p.photos}/large/${ph.file}`,
       thumb: `${p.photos}/thumb/${ph.file}`,
-      date: ph.date,
-      caption: monthName(ph.date),
-      alt: `Photograph by Brianna Gabaldon${ph.date ? ", " + monthName(ph.date) : ""}`,
+      ratio: ph.w / ph.h,
+      alt: "Photograph by Brianna Gabaldon",
     }));
     const mixed = all.slice();
     for (let k = mixed.length - 1; k > 0; k--) {
@@ -176,35 +172,63 @@
     }
     const orders = {
       mixed: () => mixed,
-      // files are numbered in exact capture order, so they break same-day ties
-      oldest: () => all.slice().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999") || a.src.localeCompare(b.src)),
-      newest: () => all.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.src.localeCompare(a.src)),
+      oldest: () => all,
+      newest: () => all.slice().reverse(),
     };
     const bar = el("div", "photo-sort");
     bar.append(el("span", "label", `${all.length} photographs`));
     const grid = el("div", "photo-grid");
-    let viewer = null;
-    const render = (mode) => {
-      const list = orders[mode]();
-      if (viewer) viewer.destroy();
-      viewer = makeCarousel(list);
+    let viewer = null, current = [];
+
+    // justified rows: every photo keeps its own shape, each row is scaled to
+    // fill the width exactly, so wide and tall photos fit together
+    const layout = () => {
+      const W = grid.clientWidth;
+      if (!W) return;
+      const gap = innerWidth < 520 ? 4 : 8;
+      const target = innerWidth < 520 ? 120 : innerWidth < 900 ? 170 : 210;
       grid.innerHTML = "";
-      let year = null;
-      list.forEach((im, k) => {
-        // in date order, a small year marker starts each year
-        const y = im.date ? im.date.slice(0, 4) : "Undated";
-        if (mode !== "mixed" && y !== year) { year = y; grid.append(el("div", "photo-year", y)); }
-        const a = document.createElement("a");
-        a.className = "photo";
-        a.href = im.src;
-        a.setAttribute("aria-label", `View photo ${k + 1} of ${list.length}${im.caption ? ", " + im.caption : ""}`);
-        const img = document.createElement("img");
-        img.src = im.thumb; img.alt = im.alt; img.loading = "lazy"; img.decoding = "async";
-        a.append(img);
-        a.addEventListener("click", (e) => { e.preventDefault(); viewer.open(k, a); });
-        grid.append(a);
+      let row = [], sum = 0;
+      const flush = (fill) => {
+        if (!row.length) return;
+        const h = fill ? (W - gap * (row.length - 1)) / sum : target;
+        const r = el("div", "photo-row");
+        r.style.gap = gap + "px";
+        r.style.marginBottom = gap + "px";
+        row.forEach(({ im, k }) => {
+          const a = document.createElement("a");
+          a.className = "photo";
+          a.href = im.src;
+          a.style.width = (im.ratio * h).toFixed(2) + "px";
+          a.style.height = h.toFixed(2) + "px";
+          a.setAttribute("aria-label", `View photo ${k + 1} of ${current.length}`);
+          const img = document.createElement("img");
+          img.src = im.thumb; img.alt = im.alt; img.loading = "lazy"; img.decoding = "async";
+          a.append(img);
+          a.addEventListener("click", (e) => { e.preventDefault(); viewer.open(k, a); });
+          r.append(a);
+        });
+        grid.append(r);
+        row = []; sum = 0;
+      };
+      current.forEach((im, k) => {
+        row.push({ im, k });
+        sum += im.ratio;
+        if (sum * target + gap * (row.length - 1) >= W) flush(true);
       });
+      flush(false); // last row keeps its natural height instead of stretching
     };
+    const render = (mode) => {
+      current = orders[mode]();
+      if (viewer) viewer.destroy();
+      viewer = makeCarousel(current);
+      layout();
+    };
+    let lastW = 0, rt;
+    addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { if (grid.clientWidth !== lastW) { lastW = grid.clientWidth; layout(); } }, 120);
+    });
     // one compact dropdown for the order
     const sortLabel = el("label", "sort-select");
     sortLabel.append(el("span", null, "Sort"));
@@ -219,7 +243,7 @@
     sortLabel.append(select);
     bar.append(sortLabel);
     gallery.append(bar, grid);
-    render("mixed");
+    setTimeout(() => { lastW = grid.clientWidth; render("mixed"); }, 0); // once the wall is on the page and has a width
   } else if (p.demo && p.link) {
     // a playable piece: show the way in instead of empty sketch frames
     gallery.className = "demo-panel";
