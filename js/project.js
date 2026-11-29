@@ -242,7 +242,7 @@
     select.addEventListener("change", () => render(select.value));
     sortLabel.append(select);
     bar.append(sortLabel);
-    gallery.append(bar, grid);
+    gallery.append(bar, grid, el("p", "photo-rights", "All photographs © Brianna Gabaldon. All rights reserved. Please don't use, repost or train on them without permission."));
     setTimeout(() => { lastW = grid.clientWidth; render("mixed"); }, 0); // once the wall is on the page and has a width
   } else if (p.demo && p.link) {
     // a playable piece: show the way in instead of empty sketch frames

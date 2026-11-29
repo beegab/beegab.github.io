@@ -1,0 +1,72 @@
+# beegab.github.io
+# Search engines are welcome so people can find this site.
+# AI training and scraping crawlers are asked not to collect the writing,
+# artwork or photographs here. All content (c) Brianna Gabaldon.
+
+# OpenAI
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+# Google AI training (does not affect Google Search)
+User-agent: Google-Extended
+Disallow: /
+
+# Apple AI training (does not affect Apple search features)
+User-agent: Applebot-Extended
+Disallow: /
+
+# Common Crawl (widely used for AI training data)
+User-agent: CCBot
+Disallow: /
+
+# Meta
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+# ByteDance
+User-agent: Bytespider
+Disallow: /
+
+# Amazon
+User-agent: Amazonbot
+Disallow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Disallow: /
+
+# Other AI and image-dataset scrapers
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+# Everyone else, including regular search engines
+User-agent: *
+Allow: /
