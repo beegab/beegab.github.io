@@ -134,6 +134,8 @@ body {
   transform: rotate(45deg);
 }
 .tip.below::after { bottom: auto; top: -6px; transform: rotate(225deg); }
+.tip.tap { pointer-events: auto; cursor: pointer; z-index: 6; }
+.tip.tap em { text-decoration: underline; text-underline-offset: 3px; }
 
 .list-btn { position: fixed; right: 16px; bottom: 16px; z-index: 6; }
 

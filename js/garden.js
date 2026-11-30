@@ -351,12 +351,12 @@
     ctx.stroke();
   }
 
-  function flowerAt(mx, my) {
+  function flowerAt(mx, my, touch = false) {
     for (let i = flowers.length - 1; i >= 0; i--) {
       const f = flowers[i], h = headWorld(f);
-      if (Math.hypot(mx - h.x, my - h.y) < f.spec.R * 1.05) return f;
+      if (Math.hypot(mx - h.x, my - h.y) < f.spec.R * (touch ? 1.3 : 1.05)) return f;
       const s = (f.y - my) / f.spec.L;
-      if (s >= 0 && s <= 1 && Math.abs(mx - (f.x + BG.stemX(f.spec, s))) < 10) return f;
+      if (s >= 0 && s <= 1 && Math.abs(mx - (f.x + BG.stemX(f.spec, s))) < (touch ? 20 : 10)) return f;
     }
     return null;
   }
@@ -516,10 +516,11 @@
     const hint = document.createElement("em");
     const site = isExternal(f.p) ? new URL(f.p.page).hostname.replace(/^www\./, "") : "";
     hint.textContent = lastPointer === "touch"
-      ? (site ? `Tap again to visit ${site} ↗` : "Tap again to open →")
+      ? (site ? `Tap here to visit ${site} ↗` : f.p.locked ? "🚧 Tap here to enter the worksite →" : "Tap here to open →")
       : (site ? `Visit ${site} ↗` : f.p.locked && f.p.teaser ? "🚧 Work in progress · password needed →" : "View project →");
     tip.append(state, title, blurb, hint);
     tip.style.setProperty("--accent", f.spec.tint);
+    tip.classList.toggle("tap", lastPointer === "touch");
     tip.hidden = false;
     let best = null, bd = Infinity;
     for (const b of bees) {
@@ -558,7 +559,7 @@
   canvas.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") setHover(null); });
   canvas.addEventListener("click", (e) => {
     const [mx, my] = toLocal(e);
-    const f = flowerAt(mx, my);
+    const f = flowerAt(mx, my, lastPointer === "touch");
     if (!f) {
       setHover(null);
       for (let i = 0; i < 16; i++) {
@@ -568,7 +569,7 @@
       }
       return;
     }
-    if (lastPointer === "touch" && armed !== f) {
+    if (lastPointer === "touch" && (!armed || armed.p !== f.p)) {
       hovered = null;
       setHover(f);
       armed = f;
@@ -576,9 +577,20 @@
     }
     openProject(f.p);
   });
+  // on touch screens the tooltip is a button: tapping it opens the project
+  tip.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (hovered) openProject(hovered.p);
+  });
 
   let rt;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { setHover(null); resize(); }, 120); });
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => {
+    const keep = armed && armed.p;
+    setHover(null);
+    resize();
+    const f = keep && flowers.find((x) => x.p === keep);
+    if (f) { setHover(f); armed = f; }
+  }, 120); });
 
   // start once the mono font is ready so the glyphs render in it
   if (BG.scrambleOnHover) BG.scrambleOnHover();
