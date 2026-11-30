@@ -260,14 +260,28 @@ window.PROJECTS = [
     color: "mint",
   },
   {
-    id: "honey-archive",
+    id: "apiary",
     locked: true, // behind the worksite password
-    title: "Honey Archive",
-    blurb: "Work in progress.",
-    description: [],
-    tags: [],
-    wip: true, // no images or sketch frames yet
-    flower: "rose",
+    kind: "Venture concept · collective maker studio",
+    teaser: "A hive of makers, designed from a female founder's perspective: pegboard desks to rent by the month, benches by the hour, tools you borrow like library books, and a machine lab to share.",
+    title: "Apiary",
+    blurb: "A collective maker studio: desks to keep, benches to borrow, tools to share.",
+    description: [
+      "Apiary started because I couldn't find a place to make things. I work across a lot of mediums, and the maker spaces I found felt built for someone else: cold, loud, and not somewhere I'd want to spend a day. Apiary is a hive of makers, designed from a female founder's perspective, with warm wood, good light and room to leave a project out.",
+      "Resident studios rent by the month. Each pod pairs a pegboard desk, with a shelf, drawers and your tools within reach, with a long shared worktable for spreading out and another desk across from it. Single desks fill in wherever the room allows. It's a place to work from all day, or to come back to every evening.",
+      "For shorter visits, session benches rent by the hour or the day. A bench that's free glows green, so you can spot an open one from the door instead of wandering around looking. Tools aren't rented at all: the tool library lets you check them out and back in like library books. The machine lab has 3D printers, a laser engraver and a pattern-drafting table with an overhead projector, with training that never makes anyone feel behind.",
+      "Every rented station comes with a small remote. When you leave, you park your station: a camera turns on that only sees your own quad, so you can leave your things out and know they're safe. When you come back and unpark, the camera covers its own lens, so you're never being watched while you work.",
+      "And there's a commons, with a kitchen table and a lounge, where people working on very different things actually meet. That's the part that turns rented desks into a collective.",
+    ],
+    images: [
+      { src: "images/apiary-01-plan.svg", alt: "Floor plan sketch of the studio: two resident pods of pegboard desks around shared worktables, a row of single desks, a tool library with a check-out counter, a commons with a kitchen, round table and lounge, a machine lab with 3D printers, a laser engraver and a projector pattern table, and six session benches, three glowing green because they're open.", caption: "01 · The floor plan: desks to keep, benches to borrow" },
+      { src: "images/apiary-02-pod.svg", alt: "Front view of a resident pod: two maple desks with pegboard walls, shelves with warm light strips and locking drawers, facing a long shared worktable in the middle. A park-mode camera sits on each shelf and a small remote sits on the desk.", caption: "02 · The resident pod: a pegboard desk on each side" },
+      { src: "images/apiary-03-park.svg", alt: "Two views of the same station. Unparked, while you're there, the camera's lens is covered. Parked, while you're away, the camera is on and records only that station's quad, outlined in red. Between them, a remote with Park and Unpark buttons.", caption: "03 · Park mode: watched only while you're away" },
+      { src: "images/apiary-04-library.svg", alt: "A pegboard wall of tools hung over their own outlines: hammer, scissors, ruler, tape measures, screwdrivers, pliers, a craft knife, glue gun and thread spools. The cordless drill and soldering iron are dashed outlines with tags saying who has them and when they're due back. Below, a counter for checking tools out with a member card.", caption: "04 · The tool library: borrowed, not rented" },
+    ],
+    tags: ["maker space", "community", "studio design", "3D printing", "laser engraving", "venture"],
+    status: "idea",
+    flower: "rose", // same flower and spot as the placeholder it replaced
     color: "snow",
   },
 ];
